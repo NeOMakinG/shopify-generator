@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shopify Product Generator
 
-## Getting Started
+A Next.js application that uses ChatGPT API to generate product images and SEO-optimized descriptions for Moroccan products.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Image Processing**: Upload and manage source images from a dedicated folder
+- **AI Generation**: Generate multiple types of content using ChatGPT API:
+  - Product images with white background
+  - Lifestyle images in European modern living rooms
+  - SEO-optimized French descriptions (max 160 words)
+  - Moroccan-style product titles
+- **Modern UI**: Built with Next.js, TypeScript, and Shadcn UI components
+- **Real-time Progress**: Track generation progress with visual indicators
+
+## Setup
+
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **Environment Configuration**
+   Create a `.env.local` file in the root directory:
+   ```env
+   OPENAI_API_KEY=your_openai_api_key_here
+   NEXT_PUBLIC_APP_URL=http://localhost:3000
+   ```
+
+3. **Add Source Images**
+   - Place your product images in the `public/source-images/` folder
+   - Supported formats: JPG, JPEG, PNG, GIF, WebP
+
+4. **Run the Development Server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the Application**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## Usage
+
+1. **Select Images**: Choose images from the left panel or upload new ones
+2. **Generate Content**: Click "Generate All Content" or generate individual items
+3. **Download Results**: View and download generated images and copy text content
+
+## API Endpoints
+
+- `POST /api/generate-product` - Generate product content
+  - Body: `{ imageUrl: string, type: 'product' | 'lifestyle' | 'description' | 'title' }`
+
+- `GET /api/images` - List available source images
+
+## Technologies Used
+
+- **Next.js 14** - React framework with App Router
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **Shadcn UI** - Component library
+- **React Query** - Data fetching and caching
+- **OpenAI API** - AI content generation
+- **Lucide React** - Icons
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   ├── generate-product/route.ts
+│   │   └── images/route.ts
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── ui/ (Shadcn components)
+│   ├── image-list.tsx
+│   └── generation-panel.tsx
+├── hooks/
+│   └── use-product-generation.ts
+├── lib/
+│   ├── query-client.ts
+│   └── utils.ts
+├── providers/
+│   └── query-provider.tsx
+└── types/
+    └── index.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `OPENAI_API_KEY` | Your OpenAI API key | Yes |
+| `NEXT_PUBLIC_APP_URL` | Application URL | No |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Notes
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Make sure you have sufficient OpenAI API credits
+- Generated images are temporary URLs from OpenAI
+- The application is optimized for Moroccan products (carpets, lamps, etc.)
+- SEO descriptions are generated in French with bold keywords
